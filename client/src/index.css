@@ -1,0 +1,350 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DESIGN SYSTEM — The Best Wrestler Reno
+ * Movement: High-Performance Athletic Brand
+ * Background: True black | Text: Pure white | Accent: Silver chrome
+ * Display: Bebas Neue | Body: Barlow
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-silver: var(--silver);
+  --color-silver-dim: var(--silver-dim);
+}
+
+:root {
+  --radius: 0.25rem;
+  /* True black background */
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.09 0 0);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.09 0 0);
+  --popover-foreground: oklch(0.97 0 0);
+  /* Primary = white */
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.05 0 0);
+  /* Secondary = dark panel */
+  --secondary: oklch(0.12 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  /* Muted = mid-dark */
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.60 0 0);
+  /* Accent = brand gold #CEAA45 */
+  --accent: oklch(0.73 0.12 85);
+  --accent-foreground: oklch(0.05 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.20 0 0);
+  --input: oklch(0.12 0 0);
+  --ring: oklch(0.73 0.12 85);
+  /* Brand gold tokens — #CEAA45 */
+  --silver: oklch(0.73 0.12 85);
+  --silver-dim: oklch(0.50 0.08 85);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+    line-height: 1.0;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+
+  /* Display heading utility */
+  .display-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+    line-height: 1.0;
+  }
+
+  /* Gold accent text */
+  .text-silver {
+    color: var(--silver);
+  }
+
+  .text-silver-dim {
+    color: var(--silver-dim);
+  }
+
+  /* Gold border */
+  .border-silver {
+    border-color: var(--silver);
+  }
+
+  .border-silver-dim {
+    border-color: var(--silver-dim);
+  }
+
+  /* Left accent border for cards — gold */
+  .card-accent {
+    border-left: 3px solid var(--silver);
+    padding-left: 1.5rem;
+  }
+
+  /* Diagonal section divider */
+  .section-diagonal {
+    clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 100%);
+    margin-top: -3rem;
+    padding-top: 5rem;
+  }
+
+  .section-diagonal-reverse {
+    clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+    margin-top: -3rem;
+    padding-top: 5rem;
+  }
+
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger children */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  .stagger-children.visible > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0ms; }
+  .stagger-children.visible > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 80ms; }
+  .stagger-children.visible > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 160ms; }
+  .stagger-children.visible > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
+  .stagger-children.visible > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 320ms; }
+  .stagger-children.visible > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 400ms; }
+
+  /* Button styles */
+  .btn-primary {
+    display: inline-block;
+    background: oklch(0.97 0 0);
+    color: oklch(0.05 0 0);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--silver);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+  }
+
+  .btn-primary:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn-primary:hover {
+    background: oklch(0.88 0 0);
+  }
+
+  .btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: oklch(0.97 0 0);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border: 1px solid oklch(0.40 0 0);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: oklch(0.12 0 0);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.2s ease;
+    z-index: 0;
+  }
+
+  .btn-outline:hover::before {
+    transform: scaleY(1);
+  }
+
+  .btn-outline span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--silver);
+    color: oklch(0.97 0 0);
+  }
+
+  /* Silver button */
+  .btn-silver {
+    display: inline-block;
+    background: var(--silver);
+    color: oklch(0.05 0 0);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-silver:hover {
+    background: oklch(0.82 0.005 285);
+  }
+
+  /* Input styles */
+  .input-dark {
+    background: oklch(0.10 0 0);
+    border: 1px solid oklch(0.22 0 0);
+    color: oklch(0.97 0 0);
+    font-family: 'Barlow', sans-serif;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    transition: border-color 0.2s ease;
+    outline: none;
+  }
+
+  .input-dark::placeholder {
+    color: oklch(0.45 0 0);
+  }
+
+  .input-dark:focus {
+    border-color: var(--silver);
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  /* Thin rule */
+  .silver-rule {
+    border: none;
+    border-top: 1px solid oklch(0.20 0 0);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    background: oklch(0.15 0 0);
+    height: 2px;
+    width: 100%;
+  }
+
+  .progress-fill {
+    background: var(--silver);
+    height: 100%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

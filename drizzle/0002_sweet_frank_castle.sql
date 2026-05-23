@@ -1,0 +1,1 @@
+ALTER TABLE `athlete_profiles` ADD `email` varchar(320) DEFAULT '' NOT NULL;
